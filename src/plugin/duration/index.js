@@ -32,9 +32,29 @@ const wrapper = (input, instance, unit) =>
   new Duration(input, unit, instance.$l) // eslint-disable-line no-use-before-define
 
 const prettyUnit = unit => `${$u.p(unit)}s`
+/**
+ * @param {float64} number
+ * @returns {boolean}
+ * @ensures result === (number < 0)
+ */
 const isNegative = number => number < 0
+/**
+ * @param {float64} number
+ * @returns {float64}
+ * @requires Number.isFinite(number)
+ * @ensures result >= 0 || number < 0
+ * @ensures result <= 0 || number > 0
+ * @ensures Math.abs(result) <= Math.abs(number)
+ */
 const roundNumber = number =>
   (isNegative(number) ? Math.ceil(number) : Math.floor(number))
+/**
+ * @param {float64} number
+ * @returns {float64}
+ * @requires Number.isFinite(number)
+ * @ensures result >= 0
+ * @ensures result === (number < 0 ? -number : number)
+ */
 const absolute = number => Math.abs(number)
 const getNumberUnitFormat = (number, unit) => {
   if (!number) {

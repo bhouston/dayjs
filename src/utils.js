@@ -25,6 +25,14 @@ const monthDiff = (a, b) => {
     (anchor2 - anchor)))) || 0)
 }
 
+/**
+ * @param {float64} n
+ * @returns {float64}
+ * @requires Number.isFinite(n)
+ * @ensures Math.abs(result) <= Math.abs(n)
+ * @ensures implies(n >= 0, result >= 0)
+ * @ensures implies(n <= 0, result <= 0)
+ */
 const absFloor = n => (n < 0 ? Math.ceil(n) || 0 : Math.floor(n))
 
 const prettyUnit = (u) => {
@@ -43,6 +51,11 @@ const prettyUnit = (u) => {
   return special[u] || String(u || '').toLowerCase().replace(/s$/, '')
 }
 
+/**
+ * @param {unknown} s
+ * @returns {boolean}
+ * @ensures result === (typeof s === "undefined")
+ */
 const isUndefined = s => s === undefined
 
 export default {
