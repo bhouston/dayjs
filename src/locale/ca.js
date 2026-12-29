@@ -1,6 +1,24 @@
 // Catalan [ca]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} n
+ * @returns {string}
+ * @requires 1 <= n && n <= 366
+ * @ensures implies(n > 4, result === String(n) + "è")
+ * @ensures implies(n === 1 || n === 3, result === String(n) + "r")
+ */
+const ordinal = (n) => {
+  let ord
+
+  if (n === 1 || n === 3) ord = 'r'
+  else if (n === 2) ord = 'n'
+  else if (n === 4) ord = 't'
+  else ord = 'è'
+
+  return `${n}${ord}`
+}
+
 const locale = {
   name: 'ca',
   weekdays: 'Diumenge_Dilluns_Dimarts_Dimecres_Dijous_Divendres_Dissabte'.split('_'),
@@ -35,16 +53,7 @@ const locale = {
     y: 'un any',
     yy: '%d anys'
   },
-  ordinal: (n) => {
-    let ord
-
-    if (n === 1 || n === 3) ord = 'r'
-    else if (n === 2) ord = 'n'
-    else if (n === 4) ord = 't'
-    else ord = 'è'
-
-    return `${n}${ord}`
-  }
+  ordinal
 }
 
 dayjs.locale(locale, null, true)

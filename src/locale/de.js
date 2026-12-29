@@ -23,6 +23,14 @@ function relativeTimeFormatter(number, withoutSuffix, key) {
   return l.replace('%d', number)
 }
 
+/**
+ * @param {int} n
+ * @returns {string}
+ * @requires 1 <= n && n <= 366
+ * @ensures result === String(n) + "."
+ */
+const ordinal = n => `${n}.`
+
 const locale = {
   name: 'de',
   weekdays: 'Sonntag_Montag_Dienstag_Mittwoch_Donnerstag_Freitag_Samstag'.split('_'),
@@ -30,7 +38,7 @@ const locale = {
   weekdaysMin: 'So_Mo_Di_Mi_Do_Fr_Sa'.split('_'),
   months: 'Januar_Februar_März_April_Mai_Juni_Juli_August_September_Oktober_November_Dezember'.split('_'),
   monthsShort: 'Jan._Feb._März_Apr._Mai_Juni_Juli_Aug._Sept._Okt._Nov._Dez.'.split('_'),
-  ordinal: n => `${n}.`,
+  ordinal,
   weekStart: 1,
   yearStart: 4,
   formats: {

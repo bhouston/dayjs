@@ -1,6 +1,14 @@
 // Spanish [es]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} n
+ * @returns {string}
+ * @requires 1 <= n && n <= 366
+ * @ensures result === String(n) + "º"
+ */
+const ordinal = n => `${n}º`
+
 const locale = {
   name: 'es',
   monthsShort: 'ene_feb_mar_abr_may_jun_jul_ago_sep_oct_nov_dic'.split('_'),
@@ -32,7 +40,7 @@ const locale = {
     y: 'un año',
     yy: '%d años'
   },
-  ordinal: n => `${n}º`
+  ordinal
 }
 
 dayjs.locale(locale, null, true)

@@ -1,6 +1,14 @@
 // Breton [br]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} number
+ * @returns {int}
+ * @requires number >= 0
+ * @ensures 0 <= result && result <= 9
+ * @ensures result === number % 10
+ * @decreases number
+ */
 function lastNumber(number) {
   if (number > 9) {
     return lastNumber(number % 10)
@@ -43,6 +51,14 @@ function specialMutationForYears(number) {
   }
 }
 
+/**
+ * @param {int} hour
+ * @returns {string}
+ * @requires 0 <= hour && hour <= 23
+ * @ensures result === (hour < 12 ? "a.m." : "g.m.")
+ */
+const meridiem = hour => (hour < 12 ? 'a.m.' : 'g.m.')
+
 const locale = {
   name: 'br',
   weekdays: 'Sul_Lun_Meurzh_Mercʼher_Yaou_Gwener_Sadorn'.split('_'),
@@ -75,7 +91,7 @@ const locale = {
     y: 'ur bloaz',
     yy: specialMutationForYears
   },
-  meridiem: hour => (hour < 12 ? 'a.m.' : 'g.m.') // a-raok merenn | goude merenn
+  meridiem // a-raok merenn | goude merenn
 }
 
 dayjs.locale(locale, null, true)

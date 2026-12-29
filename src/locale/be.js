@@ -9,6 +9,15 @@ const monthShortStandalone = 'студ_лют_сак_крас_трав_чэрв_
 
 const MONTHS_IN_FORMAT = /D[oD]?(\[[^[\]]*\]|\s)+MMMM?/
 
+/**
+ * @param {string} word
+ * @param {int} num
+ * @returns {string}
+ * @requires word.split("_").length === 3 && num >= 0
+ * @ensures implies(num % 10 === 1 && num % 100 !== 11, result === word.split("_")[0])
+ * @ensures implies(num % 10 >= 2 && num % 10 <= 4 && (num % 100 < 10 || num % 100 >= 20), result === word.split("_")[1])
+ * @ensures implies(11 <= num % 100 && num % 100 <= 14, result === word.split("_")[2])
+ */
 function plural(word, num) {
   const forms = word.split('_')
   return num % 10 === 1 && num % 100 !== 11 ? forms[0] : (num % 10 >= 2 && num % 10 <= 4 && (num % 100 < 10 || num % 100 >= 20) ? forms[1] : forms[2]) // eslint-disable-line
@@ -49,6 +58,24 @@ const monthsShort = (dayjsInstance, format) => {
 monthsShort.s = monthShortStandalone
 monthsShort.f = monthShortFormat
 
+/**
+ * @param {int} hour
+ * @returns {string}
+ * @requires 0 <= hour && hour <= 23
+ * @ensures implies(12 <= hour && hour < 17, result === "дня")
+ * @ensures implies(hour < 4, result === "ночы")
+ */
+const meridiem = (hour) => {
+  if (hour < 4) {
+    return 'ночы'
+  } else if (hour < 12) {
+    return 'раніцы'
+  } else if (hour < 17) {
+    return 'дня'
+  }
+  return 'вечара'
+}
+
 const locale = {
   name: 'be',
   weekdays: 'нядзеля_панядзелак_аўторак_серада_чацвер_пятніца_субота'.split('_'),
@@ -82,16 +109,7 @@ const locale = {
     yy: relativeTimeWithPlural
   },
   ordinal: n => n,
-  meridiem: (hour) => {
-    if (hour < 4) {
-      return 'ночы'
-    } else if (hour < 12) {
-      return 'раніцы'
-    } else if (hour < 17) {
-      return 'дня'
-    }
-    return 'вечара'
-  }
+  meridiem
 }
 
 dayjs.locale(locale, null, true)

@@ -1,4 +1,9 @@
 // eslint-disable-next-line valid-typeof
+/**
+ * @param {unknown} num
+ * @returns {boolean}
+ * @ensures result === (typeof num === "bigint")
+ */
 const isBigInt = num => typeof num === 'bigint'
 export default (o, c, dayjs) => {
   const proto = c.prototype

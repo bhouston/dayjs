@@ -27,6 +27,29 @@ const numberMap = {
   '০': '0'
 }
 
+/**
+ * @param {int} hour
+ * @returns {string}
+ * @requires 0 <= hour && hour <= 23
+ * @ensures implies(hour >= 20 || hour < 4, result === "রাত")
+ * @ensures implies(hour >= 12 && hour < 15, result === "দুপুর")
+ */
+const meridiem = hour =>
+/* eslint-disable no-nested-ternary */
+  (hour < 4
+    ? 'রাত'
+    : hour < 6
+      ? 'ভোর'
+      : hour < 12
+        ? 'সকাল'
+        : hour < 15
+          ? 'দুপুর'
+          : hour < 18
+            ? 'বিকাল'
+            : hour < 20
+              ? 'সন্ধ্যা'
+              : 'রাত')
+
 const locale = {
   name: 'bn-bd',
   weekdays: 'রবিবার_সোমবার_মঙ্গলবার_বুধবার_বৃহস্পতিবার_শুক্রবার_শনিবার'.split('_'),
@@ -54,21 +77,7 @@ const locale = {
     LLL: 'D MMMM YYYY খ্রিস্টাব্দ, A h:mm সময়',
     LLLL: 'dddd, D MMMM YYYY খ্রিস্টাব্দ, A h:mm সময়'
   },
-  meridiem: hour =>
-  /* eslint-disable no-nested-ternary */
-    (hour < 4
-      ? 'রাত'
-      : hour < 6
-        ? 'ভোর'
-        : hour < 12
-          ? 'সকাল'
-          : hour < 15
-            ? 'দুপুর'
-            : hour < 18
-              ? 'বিকাল'
-              : hour < 20
-                ? 'সন্ধ্যা'
-                : 'রাত'),
+  meridiem,
   relativeTime: {
     future: '%s পরে',
     past: '%s আগে',

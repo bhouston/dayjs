@@ -1,6 +1,12 @@
 // Polish [pl]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} n
+ * @returns {boolean}
+ * @requires 0 <= n
+ * @ensures implies(result, n % 10 >= 2 && n % 10 <= 4)
+ */
 function plural(n) {
   return (n % 10 < 5) && (n % 10 > 1) && ((~~(n / 10) % 10) !== 1) // eslint-disable-line
 }

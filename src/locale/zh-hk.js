@@ -1,6 +1,47 @@
 // Chinese (Hong Kong) [zh-hk]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} number
+ * @param {string} period
+ * @returns {string}
+ * @requires 1 <= number && number <= 366
+ * @ensures implies(period !== "W", result === String(number) + "日")
+ */
+const ordinal = (number, period) => {
+  switch (period) {
+    case 'W':
+      return `${number}週`
+    default:
+      return `${number}日`
+  }
+}
+
+/**
+ * @param {int} hour
+ * @param {int} minute
+ * @returns {string}
+ * @requires 0 <= hour && hour <= 23 && 0 <= minute && minute < 60
+ * @ensures implies(hour >= 11 && hour < 13, result === "中午")
+ * @ensures implies(hour >= 18, result === "晚上")
+ * @ensures implies(hour < 6, result === "凌晨")
+ */
+const meridiem = (hour, minute) => {
+  const hm = (hour * 100) + minute
+  if (hm < 600) {
+    return '凌晨'
+  } else if (hm < 900) {
+    return '早上'
+  } else if (hm < 1100) {
+    return '上午'
+  } else if (hm < 1300) {
+    return '中午'
+  } else if (hm < 1800) {
+    return '下午'
+  }
+  return '晚上'
+}
+
 const locale = {
   name: 'zh-hk',
   months: '一月_二月_三月_四月_五月_六月_七月_八月_九月_十月_十一月_十二月'.split('_'),
@@ -8,14 +49,7 @@ const locale = {
   weekdays: '星期日_星期一_星期二_星期三_星期四_星期五_星期六'.split('_'),
   weekdaysShort: '週日_週一_週二_週三_週四_週五_週六'.split('_'),
   weekdaysMin: '日_一_二_三_四_五_六'.split('_'),
-  ordinal: (number, period) => {
-    switch (period) {
-      case 'W':
-        return `${number}週`
-      default:
-        return `${number}日`
-    }
-  },
+  ordinal,
   formats: {
     LT: 'HH:mm',
     LTS: 'HH:mm:ss',
@@ -43,21 +77,7 @@ const locale = {
     y: '一年',
     yy: '%d 年'
   },
-  meridiem: (hour, minute) => {
-    const hm = (hour * 100) + minute
-    if (hm < 600) {
-      return '凌晨'
-    } else if (hm < 900) {
-      return '早上'
-    } else if (hm < 1100) {
-      return '上午'
-    } else if (hm < 1300) {
-      return '中午'
-    } else if (hm < 1800) {
-      return '下午'
-    }
-    return '晚上'
-  }
+  meridiem
 }
 
 dayjs.locale(locale, null, true)

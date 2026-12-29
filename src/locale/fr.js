@@ -1,6 +1,17 @@
 // French [fr]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} n
+ * @returns {string}
+ * @requires 1 <= n && n <= 366
+ * @ensures result === (n === 1 ? "1er" : String(n))
+ */
+const ordinal = (n) => {
+  const o = n === 1 ? 'er' : ''
+  return `${n}${o}`
+}
+
 const locale = {
   name: 'fr',
   weekdays: 'dimanche_lundi_mardi_mercredi_jeudi_vendredi_samedi'.split('_'),
@@ -33,10 +44,7 @@ const locale = {
     y: 'un an',
     yy: '%d ans'
   },
-  ordinal: (n) => {
-    const o = n === 1 ? 'er' : ''
-    return `${n}${o}`
-  }
+  ordinal
 }
 
 dayjs.locale(locale, null, true)

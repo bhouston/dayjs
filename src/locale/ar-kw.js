@@ -1,6 +1,14 @@
 // Arabic (Kuwait) [ar-kw]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} hour
+ * @returns {string}
+ * @requires 0 <= hour && hour <= 23
+ * @ensures result === (hour <= 12 ? "ص" : "م")
+ */
+const meridiem = hour => (hour > 12 ? 'م' : 'ص')
+
 const locale = {
   name: 'ar-kw',
   weekdays: 'الأحد_الإثنين_الثلاثاء_الأربعاء_الخميس_الجمعة_السبت'.split('_'),
@@ -17,7 +25,7 @@ const locale = {
     LLL: 'D MMMM YYYY HH:mm',
     LLLL: 'dddd D MMMM YYYY HH:mm'
   },
-  meridiem: hour => (hour > 12 ? 'م' : 'ص'),
+  meridiem,
   relativeTime: {
     future: 'في %s',
     past: 'منذ %s',

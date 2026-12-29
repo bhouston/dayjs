@@ -42,6 +42,14 @@ const months = [
   'کانوونی یەکەم'
 ]
 
+/**
+ * @param {int} hour
+ * @returns {string}
+ * @requires 0 <= hour && hour <= 23
+ * @ensures result === (hour < 12 ? "پ.ن" : "د.ن")
+ */
+const meridiem = hour => (hour < 12 ? 'پ.ن' : 'د.ن')
+
 const locale = {
   name: 'ku',
   months,
@@ -69,7 +77,7 @@ const locale = {
     LLL: 'D MMMM YYYY HH:mm',
     LLLL: 'dddd, D MMMM YYYY HH:mm'
   },
-  meridiem: hour => (hour < 12 ? 'پ.ن' : 'د.ن'),
+  meridiem,
   relativeTime: {
     future: 'لە %s',
     past: 'لەمەوپێش %s',

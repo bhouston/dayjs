@@ -1,6 +1,14 @@
 // Amharic [am]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} n
+ * @returns {string}
+ * @requires 1 <= n && n <= 366
+ * @ensures result === String(n) + "ኛ"
+ */
+const ordinal = n => `${n}ኛ`
+
 const locale = {
   name: 'am',
   weekdays: 'እሑድ_ሰኞ_ማክሰኞ_ረቡዕ_ሐሙስ_አርብ_ቅዳሜ'.split('_'),
@@ -33,7 +41,7 @@ const locale = {
     LLL: 'MMMM D ፣ YYYY HH:mm',
     LLLL: 'dddd ፣ MMMM D ፣ YYYY HH:mm'
   },
-  ordinal: n => `${n}ኛ`
+  ordinal
 }
 
 dayjs.locale(locale, null, true)

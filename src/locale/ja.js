@@ -1,6 +1,22 @@
 // Japanese [ja]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} n
+ * @returns {string}
+ * @requires 1 <= n && n <= 366
+ * @ensures result === String(n) + "日"
+ */
+const ordinal = n => `${n}日`
+
+/**
+ * @param {int} hour
+ * @returns {string}
+ * @requires 0 <= hour && hour <= 23
+ * @ensures result === (hour < 12 ? "午前" : "午後")
+ */
+const meridiem = hour => (hour < 12 ? '午前' : '午後')
+
 const locale = {
   name: 'ja',
   weekdays: '日曜日_月曜日_火曜日_水曜日_木曜日_金曜日_土曜日'.split('_'),
@@ -8,7 +24,7 @@ const locale = {
   weekdaysMin: '日_月_火_水_木_金_土'.split('_'),
   months: '1月_2月_3月_4月_5月_6月_7月_8月_9月_10月_11月_12月'.split('_'),
   monthsShort: '1月_2月_3月_4月_5月_6月_7月_8月_9月_10月_11月_12月'.split('_'),
-  ordinal: n => `${n}日`,
+  ordinal,
   formats: {
     LT: 'HH:mm',
     LTS: 'HH:mm:ss',
@@ -21,7 +37,7 @@ const locale = {
     lll: 'YYYY年M月D日 HH:mm',
     llll: 'YYYY年M月D日(ddd) HH:mm'
   },
-  meridiem: hour => (hour < 12 ? '午前' : '午後'),
+  meridiem,
   relativeTime: {
     future: '%s後',
     past: '%s前',

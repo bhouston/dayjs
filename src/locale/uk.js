@@ -6,6 +6,15 @@ const monthStandalone = 'січень_лютий_березень_квітень
 
 const MONTHS_IN_FORMAT = /D[oD]?(\[[^[\]]*\]|\s)+MMMM?/
 
+/**
+ * @param {string} word
+ * @param {int} num
+ * @returns {string}
+ * @requires word.split("_").length === 3 && num >= 0
+ * @ensures implies(num % 10 === 1 && num % 100 !== 11, result === word.split("_")[0])
+ * @ensures implies(num % 10 >= 2 && num % 10 <= 4 && (num % 100 < 10 || num % 100 >= 20), result === word.split("_")[1])
+ * @ensures implies(11 <= num % 100 && num % 100 <= 14, result === word.split("_")[2])
+ */
 function plural(word, num) {
   const forms = word.split('_')
   return num % 10 === 1 && num % 100 !== 11 ? forms[0] : (num % 10 >= 2 && num % 10 <= 4 && (num % 100 < 10 || num % 100 >= 20) ? forms[1] : forms[2]) // eslint-disable-line

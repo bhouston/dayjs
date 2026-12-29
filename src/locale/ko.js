@@ -1,6 +1,22 @@
 // Korean [ko]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} n
+ * @returns {string}
+ * @requires 1 <= n && n <= 366
+ * @ensures result === String(n) + "일"
+ */
+const ordinal = n => `${n}일`
+
+/**
+ * @param {int} hour
+ * @returns {string}
+ * @requires 0 <= hour && hour <= 23
+ * @ensures result === (hour < 12 ? "오전" : "오후")
+ */
+const meridiem = hour => (hour < 12 ? '오전' : '오후')
+
 const locale = {
   name: 'ko',
   weekdays: '일요일_월요일_화요일_수요일_목요일_금요일_토요일'.split('_'),
@@ -8,7 +24,7 @@ const locale = {
   weekdaysMin: '일_월_화_수_목_금_토'.split('_'),
   months: '1월_2월_3월_4월_5월_6월_7월_8월_9월_10월_11월_12월'.split('_'),
   monthsShort: '1월_2월_3월_4월_5월_6월_7월_8월_9월_10월_11월_12월'.split('_'),
-  ordinal: n => `${n}일`,
+  ordinal,
   formats: {
     LT: 'A h:mm',
     LTS: 'A h:mm:ss',
@@ -21,7 +37,7 @@ const locale = {
     lll: 'YYYY년 MMMM D일 A h:mm',
     llll: 'YYYY년 MMMM D일 dddd A h:mm'
   },
-  meridiem: hour => (hour < 12 ? '오전' : '오후'),
+  meridiem,
   relativeTime: {
     future: '%s 후',
     past: '%s 전',

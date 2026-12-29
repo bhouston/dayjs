@@ -1,10 +1,22 @@
 // Slovenian [sl]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} n
+ * @returns {boolean}
+ * @requires n >= 0
+ * @ensures result === (n % 100 === 2)
+ */
 function dual(n) {
   return (n % 100) == 2 // eslint-disable-line
 }
 
+/**
+ * @param {int} n
+ * @returns {boolean}
+ * @requires n >= 0
+ * @ensures result === (3 <= n % 100 && n % 100 <= 4)
+ */
 function threeFour(n) {
   return (n % 100) == 3 || (n % 100) == 4 // eslint-disable-line
 }

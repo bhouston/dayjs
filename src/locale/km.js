@@ -1,6 +1,14 @@
 // Cambodian [km]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} hour
+ * @returns {string}
+ * @requires 0 <= hour && hour <= 23
+ * @ensures result === (hour <= 12 ? "ព្រឹក" : "ល្ងាច")
+ */
+const meridiem = hour => (hour > 12 ? 'ល្ងាច' : 'ព្រឹក')
+
 const locale = {
   name: 'km',
   weekdays: 'អាទិត្យ_ច័ន្ទ_អង្គារ_ពុធ_ព្រហស្បតិ៍_សុក្រ_សៅរ៍'.split('_'),
@@ -33,7 +41,7 @@ const locale = {
     y: 'មួយឆ្នាំ',
     yy: '%d ឆ្នាំ'
   },
-  meridiem: hour => (hour > 12 ? 'ល្ងាច' : 'ព្រឹក')
+  meridiem
 }
 
 dayjs.locale(locale, null, true)

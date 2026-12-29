@@ -1,6 +1,19 @@
 // Finland Swedish [sv-fi]
 import dayjs from 'dayjs'
 
+/**
+ * @param {int} n
+ * @returns {string}
+ * @requires 1 <= n && n <= 366
+ * @ensures result.endsWith("a]") === (n % 10 === 1 || n % 10 === 2)
+ * @ensures result.startsWith("[" + String(n))
+ */
+const ordinal = (n) => {
+  const b = n % 10
+  const o = (b === 1) || (b === 2) ? 'a' : 'e'
+  return `[${n}${o}]`
+}
+
 const locale = {
   name: 'sv-fi',
   weekdays: 'söndag_måndag_tisdag_onsdag_torsdag_fredag_lördag'.split('_'),
@@ -10,11 +23,7 @@ const locale = {
   monthsShort: 'jan_feb_mar_apr_maj_jun_jul_aug_sep_okt_nov_dec'.split('_'),
   weekStart: 1,
   yearStart: 4,
-  ordinal: (n) => {
-    const b = n % 10
-    const o = (b === 1) || (b === 2) ? 'a' : 'e'
-    return `[${n}${o}]`
-  },
+  ordinal,
   formats: {
     LT: 'HH.mm',
     LTS: 'HH.mm.ss',

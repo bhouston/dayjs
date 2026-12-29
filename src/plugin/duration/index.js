@@ -56,6 +56,13 @@ const roundNumber = number =>
  * @ensures result === (number < 0 ? -number : number)
  */
 const absolute = number => Math.abs(number)
+/**
+ * @param {int} number
+ * @param {string} unit
+ * @returns {{negative: boolean, format: string}}
+ * @ensures result.negative === (number < 0)
+ * @ensures implies(number === 0, result.format === "")
+ */
 const getNumberUnitFormat = (number, unit) => {
   if (!number) {
     return {
