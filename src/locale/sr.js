@@ -14,6 +14,15 @@ const translator = {
     y: ['jednu godinu', 'jedne godine'],
     yy: ['%d godinu', '%d godine', '%d godina']
   },
+  /**
+   * @param {int} number
+   * @param {string[]} wordKey
+   * @returns {string}
+   * @requires number >= 0 && wordKey.length === 3
+   * @ensures implies(number % 10 === 1 && number % 100 !== 11, result === wordKey[0])
+   * @ensures implies(11 <= number % 100 && number % 100 <= 14, result === wordKey[2])
+   * @ensures implies(2 <= number && number <= 4, result === wordKey[1])
+   */
   correctGrammarCase(number, wordKey) {
     if (number % 10 >= 1 && number % 10 <= 4 && (number % 100 < 10 || number % 100 >= 20)) {
       return number % 10 === 1 ? wordKey[0] : wordKey[1]
@@ -60,6 +69,11 @@ const locale = {
     y: translator.relativeTimeFormatter,
     yy: translator.relativeTimeFormatter
   },
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "."
+   */
   ordinal: n => `${n}.`,
   formats: {
     LT: 'H:mm',

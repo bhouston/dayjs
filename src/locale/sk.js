@@ -12,6 +12,16 @@ function plural(n) {
 }
 
 /* eslint-disable */
+/**
+ * @param {int} number
+ * @param {boolean} withoutSuffix
+ * @param {"s" | "m" | "mm" | "h" | "hh" | "d" | "dd" | "M" | "MM" | "y" | "yy"} key
+ * @param {boolean} isFuture
+ * @returns {string}
+ * @requires number >= 0
+ * @ensures implies(key === "mm" && withoutSuffix && 5 <= number && number <= 20, result === String(number) + " minút")
+ * @ensures implies(key === "mm" && !withoutSuffix && !isFuture, result === String(number) + " minútami")
+ */
 function translate(number, withoutSuffix, key, isFuture) {
   const result = `${number} `
   switch (key) {
@@ -64,6 +74,11 @@ const locale = {
   monthsShort: 'jan_feb_mar_apr_máj_jún_júl_aug_sep_okt_nov_dec'.split('_'),
   weekStart: 1,
   yearStart: 4,
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "."
+   */
   ordinal: n => `${n}.`,
   formats: {
     LT: 'H:mm',

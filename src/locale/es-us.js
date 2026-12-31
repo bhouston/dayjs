@@ -23,6 +23,11 @@ const locale = {
     y: 'un año',
     yy: '%d años'
   },
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "º"
+   */
   ordinal: n => `${n}º`,
   formats: {
     LT: 'h:mm A',

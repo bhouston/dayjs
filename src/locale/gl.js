@@ -9,6 +9,11 @@ const locale = {
   weekdaysShort: 'dom._lun._mar._mér._xov._ven._sáb.'.split('_'),
   monthsShort: 'xan._feb._mar._abr._mai._xuñ._xul._ago._set._out._nov._dec.'.split('_'),
   weekdaysMin: 'do_lu_ma_mé_xo_ve_sá'.split('_'),
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "º"
+   */
   ordinal: n => `${n}º`,
   formats: {
     LT: 'H:mm',

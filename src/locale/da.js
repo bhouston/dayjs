@@ -10,6 +10,11 @@ const locale = {
   monthsShort: 'jan._feb._mar._apr._maj_juni_juli_aug._sept._okt._nov._dec.'.split('_'),
   weekStart: 1,
   yearStart: 4,
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "."
+   */
   ordinal: n => `${n}.`,
   formats: {
     LT: 'HH:mm',

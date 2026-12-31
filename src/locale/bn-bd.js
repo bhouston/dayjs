@@ -64,6 +64,14 @@ const locale = {
   postformat(string) {
     return string.replace(/\d/g, match => symbolMap[match])
   },
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @requires 1 <= n && n <= 366
+   * @ensures result.startsWith("[" + String(n))
+   * @ensures implies(n === 1, result === "[1লা]")
+   * @ensures implies(5 <= n && n <= 18, result === "[" + String(n) + "ই]")
+   */
   ordinal: (n) => {
     const s = ['ই', 'লা', 'রা', 'ঠা', 'শে']
     const v = n % 100

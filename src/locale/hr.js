@@ -45,6 +45,11 @@ const locale = {
     y: 'godina',
     yy: '%d godine'
   },
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "."
+   */
   ordinal: n => `${n}.`
 }
 

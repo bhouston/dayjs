@@ -9,6 +9,15 @@ const locale = {
   weekdaysShort: 'Sun_Mon_Tue_Wed_Thu_Fri_Sat'.split('_'),
   monthsShort: 'Jan_Feb_Mar_Apr_May_Jun_Jul_Aug_Sep_Oct_Nov_Dec'.split('_'),
   weekdaysMin: 'Su_Mo_Tu_We_Th_Fr_Sa'.split('_'),
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @requires 1 <= n && n <= 366
+   * @ensures implies(n % 10 === 1 && n % 100 !== 11, result === "[" + String(n) + "st]")
+   * @ensures implies(n % 10 === 2 && n % 100 !== 12, result === "[" + String(n) + "nd]")
+   * @ensures implies(n % 10 === 3 && n % 100 !== 13, result === "[" + String(n) + "rd]")
+   * @ensures implies(n % 10 === 0 || n % 10 > 3 || 11 <= n % 100 && n % 100 <= 13, result === "[" + String(n) + "th]")
+   */
   ordinal: (n) => {
     const s = ['th', 'st', 'nd', 'rd']
     const v = n % 100

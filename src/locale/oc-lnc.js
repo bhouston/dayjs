@@ -32,6 +32,11 @@ const locale = {
     y: 'un an',
     yy: '%d ans'
   },
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "º"
+   */
   ordinal: n => `${n}º`
 }
 

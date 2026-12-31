@@ -8,6 +8,11 @@ const locale = {
   weekdaysMin: 'sø_ma_ti_on_to_fr_lø'.split('_'),
   months: 'januar_februar_mars_april_mai_juni_juli_august_september_oktober_november_desember'.split('_'),
   monthsShort: 'jan._feb._mars_april_mai_juni_juli_aug._sep._okt._nov._des.'.split('_'),
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "."
+   */
   ordinal: n => `${n}.`,
   weekStart: 1,
   yearStart: 4,

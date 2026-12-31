@@ -33,6 +33,15 @@ const locale = {
     LLL: 'D MMMM YYYY HH:mm',
     LLLL: 'dddd, D MMMM YYYY HH:mm'
   },
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @requires 1 <= n && n <= 366
+   * @ensures implies(n % 10 === 1 && n % 100 !== 11, result === "[" + String(n) + "st]")
+   * @ensures implies(n % 10 === 2 && n % 100 !== 12, result === "[" + String(n) + "nd]")
+   * @ensures implies(n % 10 === 3 && n % 100 !== 13, result === "[" + String(n) + "rd]")
+   * @ensures implies(n % 10 === 0 || n % 10 > 3 || 11 <= n % 100 && n % 100 <= 13, result === "[" + String(n) + "th]")
+   */
   ordinal: (n) => {
     const s = ['th', 'st', 'nd', 'rd']
     const v = n % 100

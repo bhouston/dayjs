@@ -37,6 +37,13 @@ function relativeTimeWithMutation(number, withoutSuffix, key) {
   }
   return `${number} ${mutation(format[key], number)}`
 }
+/**
+ * @param {int} number
+ * @returns {string}
+ * @requires number >= 0
+ * @ensures implies(number === 1, result === "1 bloaz")
+ * @ensures result === String(number) + " bloaz" || result === String(number) + " vloaz"
+ */
 function specialMutationForYears(number) {
   /* istanbul ignore next line */
   switch (lastNumber(number)) {

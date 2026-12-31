@@ -11,6 +11,15 @@ function plural(n) {
   return (n % 10 < 5) && (n % 10 > 1) && ((~~(n / 10) % 10) !== 1) // eslint-disable-line
 }
 /* eslint-disable */ 
+/**
+ * @param {int} number
+ * @param {boolean} withoutSuffix
+ * @param {"m" | "mm" | "h" | "hh" | "MM" | "yy"} key
+ * @returns {string}
+ * @requires number >= 0
+ * @ensures implies(key === "m", result === (withoutSuffix ? "minuta" : "minutę"))
+ * @ensures implies(key === "mm" && (number % 10 <= 1 || number % 10 >= 5), result === String(number) + " minut")
+ */
 function translate(number, withoutSuffix, key) {
   const result = `${number} `
   switch (key) {
@@ -50,6 +59,11 @@ const locale = {
   weekdaysMin: 'Nd_Pn_Wt_Śr_Cz_Pt_So'.split('_'),
   months,
   monthsShort: 'sty_lut_mar_kwi_maj_cze_lip_sie_wrz_paź_lis_gru'.split('_'),
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "."
+   */
   ordinal: n => `${n}.`,
   weekStart: 1,
   yearStart: 4,

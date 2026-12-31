@@ -22,6 +22,16 @@ function threeFour(n) {
 }
 
 /* eslint-disable */
+/**
+ * @param {int} number
+ * @param {boolean} withoutSuffix
+ * @param {"s" | "m" | "mm" | "h" | "hh" | "d" | "dd" | "M" | "MM" | "y" | "yy"} key
+ * @param {boolean} isFuture
+ * @returns {string}
+ * @requires number >= 0
+ * @ensures implies(key === "mm" && withoutSuffix && number % 100 === 2, result === String(number) + " minuti")
+ * @ensures implies(key === "mm" && withoutSuffix && 3 <= number % 100 && number % 100 <= 4, result === String(number) + " minute")
+ */
 function translate(number, withoutSuffix, key, isFuture) {
   const result = `${number} `
   switch (key) {
@@ -86,6 +96,11 @@ const locale = {
   weekdaysShort: 'ned._pon._tor._sre._čet._pet._sob.'.split('_'),
   monthsShort: 'jan._feb._mar._apr._maj._jun._jul._avg._sep._okt._nov._dec.'.split('_'),
   weekdaysMin: 'ne_po_to_sr_če_pe_so'.split('_'),
+  /**
+   * @param {int} n
+   * @returns {string}
+   * @ensures result === String(n) + "."
+   */
   ordinal: n => `${n}.`,
   formats: {
     LT: 'H:mm',

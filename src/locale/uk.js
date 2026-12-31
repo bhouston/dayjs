@@ -19,6 +19,15 @@ function plural(word, num) {
   const forms = word.split('_')
   return num % 10 === 1 && num % 100 !== 11 ? forms[0] : (num % 10 >= 2 && num % 10 <= 4 && (num % 100 < 10 || num % 100 >= 20) ? forms[1] : forms[2]) // eslint-disable-line
 }
+/**
+ * @param {int} number
+ * @param {boolean} withoutSuffix
+ * @param {"m" | "mm" | "h" | "hh" | "dd" | "MM" | "yy"} key
+ * @returns {string}
+ * @requires number >= 0
+ * @ensures implies(key === "mm" && 11 <= number % 100 && number % 100 <= 14, result === String(number) + " хвилин")
+ * @ensures implies(key === "yy" && number % 10 === 1 && number % 100 !== 11, result === String(number) + " рік")
+ */
 function relativeTimeWithPlural(number, withoutSuffix, key) {
   const format = {
     ss: withoutSuffix ? 'секунда_секунди_секунд' : 'секунду_секунди_секунд',
